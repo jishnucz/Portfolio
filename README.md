@@ -69,7 +69,7 @@ npm run og
 ## Deployment
 
 Live at **https://jishnu-portfolio.vercel.app** · source at
-**https://github.com/jishnucz/jishnu-portfolio**
+**https://github.com/jishnucz/jishnu_portfolio**
 
 Vercel builds from the repo on every push to `main`. Settings come from
 [`vercel.json`](vercel.json): Vite preset, `npm run build`, output `dist`, plus
