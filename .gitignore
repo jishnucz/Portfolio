@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.DS_Store
+*.local
+.vite
+.vercel
+
+# Local working copy of the source resume. The served copy lives in
+# public/Jishnu_M_Resume.pdf and is the one that ships.
+# Leading slash matters — an unanchored `data/` would also swallow src/data/.
+/data/
