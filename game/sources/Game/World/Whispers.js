@@ -426,6 +426,9 @@ export class Whispers
 
     setInputs()
     {
+        // Portfolio port: whispers are off (no T shortcut, menu item hidden)
+        return
+
         this.game.inputs.addActions([
             { name: 'whisper', categories: [ 'wandering' ], keys: [ 'Keyboard.KeyT' ] },
         ])

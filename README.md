@@ -80,7 +80,14 @@ The world is a separate build served from `/world/`. A first visit downloads abo
 
 Push to `main`, and Vercel rebuilds.
 
-**Environment variables:** none. Nothing secret exists in this project.
+**Online features (race leaderboard, cookie and altar counters):** `api/world.js` is a Vercel function that the game calls at `/api/world` (set by `VITE_SERVER_URL` in `game/.env.production`). It stores data in Upstash Redis. To switch it on, once:
+
+1. Vercel → the project → **Storage** → **Create Database** → **Upstash for Redis** (free plan) → connect it to this project. Vercel adds the `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables.
+2. Redeploy (Deployments → ⋯ → Redeploy, or push a commit).
+
+Until then the function answers 503 and the game shows "Server currently offline": the race still works, but times aren't saved. The board keeps each player's best lap of the day (daily reset, top 10). Tags are three letters with a block list; laps under 10 s, out-of-order checkpoints, and more than 20 writes a minute per IP are refused. Times are still sent by the browser, so a determined cheater could post a fake one; the daily reset clears it.
+
+**Environment variables:** only the two Upstash ones above, set by the integration. Never put them in the frontend.
 
 **Site URL:** `site.url` is `https://jishnu-portfolio-jishnuczs-projects.vercel.app`, the project's stable Vercel address. (`jishnu-portfolio.vercel.app` belongs to someone else.)
 
@@ -110,5 +117,5 @@ See `docs/PROGRESS.md` → *Limitations & next steps*. In short:
 - The world is recognisably Bruno Simon's: anyone who knows his site will see it is his game, credited, with Jishnu's content.
 - **Laptops with two GPUs:** Chrome uses the integrated GPU by default. For full speed, set Chrome to "High performance" in Windows Settings → System → Display → Graphics.
 - It is heavy (about 51 MB, of which about 19 MB is music) and was only checked on a desktop GPU, not on real phones.
-- Leaderboards and whispers need Bruno's server, so they are disabled.
+- Whispers (visitors' public messages) stay off: free text on a portfolio would need moderation.
 - The in-world demos of the first world (neural playground, TrueGlyph lab, crop-decision game) are in `archive/world-v1/` and not shipped.

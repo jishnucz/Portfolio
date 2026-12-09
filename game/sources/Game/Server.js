@@ -25,7 +25,16 @@ export class Server
 
     start()
     {
-        if(import.meta.env.VITE_SERVER_URL)
+        const url = import.meta.env.VITE_SERVER_URL
+
+        // Portfolio port: an http(s) or relative URL means the portfolio's /api/world function (see api/world.js)
+        if(url && !/^wss?:/.test(url))
+        {
+            this.startHttp(url)
+            return
+        }
+
+        if(url)
         {
             // First connect attempt
             this.connect()
@@ -102,21 +111,91 @@ export class Server
         })
     }
 
-    onReceive(message)
+    /**
+     * Portfolio port: same events as the WebSocket server, over plain HTTP. The shared state is polled every
+     * 30 s while the tab is visible (the CDN caches it for 10 s); messages are POSTed and answered with their update.
+     */
+    startHttp(url)
     {
-        const data = this.decode(message.data)
-    
-    
+        this.httpUrl = url
+
+        const setConnected = (connected) =>
+        {
+            if(connected === this.connected)
+                return
+
+            this.connected = connected
+            document.documentElement.classList.toggle('is-server-online', connected)
+            document.documentElement.classList.toggle('is-server-offline', !connected)
+            this.events.trigger(connected ? 'connected' : 'disconnected')
+        }
+
+        const poll = async () =>
+        {
+            if(document.visibilityState === 'hidden')
+                return
+
+            try
+            {
+                const response = await fetch(url)
+                if(!response.ok)
+                    throw new Error(response.status)
+                const state = await response.json()
+
+                if(!this.connected)
+                {
+                    setConnected(true)
+                    this.receive(state)
+                }
+                else
+                {
+                    // "init" again would restart timers, so later polls arrive as update messages
+                    this.receive({ ...state, type: 'circuitUpdate' })
+                    this.receive({ ...state, type: 'cookiesUpdate' })
+                    this.receive({ ...state, type: 'cataclysmUpdate' })
+                }
+            }
+            catch(error)
+            {
+                setConnected(false)
+            }
+        }
+
+        poll()
+        setInterval(poll, 30000)
+        document.addEventListener('visibilitychange', poll)
+    }
+
+    receive(data)
+    {
         if(this.initData === null)
             this.initData = data
 
         this.events.trigger('message', [ data ])
     }
 
+    onReceive(message)
+    {
+        this.receive(this.decode(message.data))
+    }
+
     send(message)
     {
         if(!this.connected)
             return false
+
+        if(this.httpUrl)
+        {
+            fetch(this.httpUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ uuid: this.uuid, ...message })
+            })
+                .then((response) => response.ok ? response.json() : null)
+                .then((data) => { if(data) this.receive(data) })
+                .catch(() => {})
+            return true
+        }
 
         this.socket.send(this.encode({ uuid: this.uuid, ...message }))
     }
