@@ -10,9 +10,10 @@ const channels = [
     id: 'email',
     label: 'Email',
     value: profile.email,
-    href: `mailto:${profile.email}`,
+    href: profile.emailHref,
     icon: 'Mail',
     copyable: true,
+    external: true,
   },
   {
     id: 'phone',
@@ -67,7 +68,7 @@ export default function Contact() {
           delay={0.1}
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap"
         >
-          <Button as="a" href={`mailto:${profile.email}`} size="lg" className="w-full sm:w-auto">
+          <Button as="a" href={profile.emailHref} target="_blank" rel="noreferrer noopener" size="lg" className="w-full sm:w-auto">
             <Icon name="Mail" className="h-4 w-4" />
             Email Me
           </Button>
@@ -114,7 +115,9 @@ export default function Contact() {
             Have a problem worth solving?
           </p>
           <a
-            href={`mailto:${profile.email}`}
+            href={profile.emailHref}
+            target="_blank"
+            rel="noreferrer noopener"
             className="group mt-3 inline-flex items-center gap-2 text-2xl font-semibold tracking-tight text-accent sm:text-3xl"
           >
             Let&apos;s talk.

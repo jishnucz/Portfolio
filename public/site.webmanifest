@@ -4,8 +4,8 @@
   "description": "Portfolio of Jishnu M — Computer Science Engineer specializing in software development, AI, data science, full-stack applications, and intelligent systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08090d",
-  "theme_color": "#08090d",
+  "background_color": "#120e1b",
+  "theme_color": "#120e1b",
   "icons": [
     {
       "src": "/favicon.svg",

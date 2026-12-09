@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { education } from '../data/content';
+import { education, timeline } from '../data/content';
 import Section, { SectionHeading } from './ui/Section';
 import Icon from './ui/Icon';
 
@@ -13,7 +13,7 @@ export default function Education() {
         aria-hidden="true"
       />
 
-      <SectionHeading id="education" eyebrow="Education" title="Academic background." />
+      <SectionHeading id="education" eyebrow="Education" title="Academic background & journey." />
 
       <div className="relative mt-12 lg:mt-16">
         <div
@@ -49,12 +49,30 @@ export default function Education() {
                   </span>
                 </div>
 
-                <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-fg-dim">
-                  <Icon name="MapPin" className="h-3.5 w-3.5" />
-                  {entry.location}
+                <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-dim">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon name="MapPin" className="h-3.5 w-3.5" />
+                    {entry.location}
+                  </span>
+                  {entry.grade && <span className="font-mono text-fg-muted">{entry.grade}</span>}
                 </p>
+                {entry.note && <p className="mt-2 text-sm leading-relaxed text-fg-muted">{entry.note}</p>}
               </div>
             </motion.li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-16">
+        <h3 className="mono-label text-accent">Engineering journey</h3>
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {timeline.map((item) => (
+            <li key={item.title} className="rounded-xl border border-hair bg-panel/40 p-4">
+              <span className="font-mono text-xs text-accent">{item.year}</span>
+              <span className="ml-2 font-mono text-[0.625rem] tracking-[0.12em] text-fg-dim uppercase">{item.kind}</span>
+              <p className="mt-2 text-sm font-medium text-fg">{item.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-fg-muted">{item.detail}</p>
+            </li>
           ))}
         </ol>
       </div>

@@ -1,4 +1,4 @@
-import { research, certifications } from '../data/content';
+import { research, certifications, researchInterests } from '../data/content';
 import Section, { SectionHeading } from './ui/Section';
 import Reveal, { RevealGroup, RevealItem } from './ui/Reveal';
 import Icon from './ui/Icon';
@@ -9,10 +9,10 @@ export default function Research() {
       <SectionHeading
         id="research"
         eyebrow="Research & Publications"
-        title="Work presented at international conferences."
+        title="Published, presented, and reproducible."
       />
 
-      <RevealGroup className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-2" stagger={0.08}>
+      <RevealGroup className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-3" stagger={0.08}>
         {research.map((paper) => (
           <RevealItem key={paper.id}>
             <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-hair bg-panel/50 p-6 transition-colors duration-300 hover:border-accent/30">
@@ -33,6 +33,10 @@ export default function Research() {
               <h3 className="relative mt-5 text-lg font-semibold tracking-tight text-fg">
                 {paper.venue}
               </h3>
+
+              {paper.title && (
+                <p className="relative mt-2 text-[0.9375rem] leading-snug text-fg">&ldquo;{paper.title}&rdquo;</p>
+              )}
 
               <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-fg-muted">
                 {paper.description}
@@ -60,6 +64,17 @@ export default function Research() {
           </RevealItem>
         ))}
       </RevealGroup>
+
+      <div className="mt-12">
+        <h3 className="mono-label text-accent">Research interests</h3>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {researchInterests.map((interest) => (
+            <li key={interest} className="rounded-full border border-hair-strong bg-panel/50 px-3.5 py-1.5 text-xs text-fg-muted">
+              {interest}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* Certifications */}
       <div className="mt-16 lg:mt-20">

@@ -10,3 +10,8 @@ dist-ssr
 # public/Jishnu_M_Resume.pdf and is the one that ships.
 # Leading slash matters — an unanchored `data/` would also swallow src/data/.
 /data/
+scripts/.media-src/
+
+# Test artefacts
+test-results/
+playwright-report/

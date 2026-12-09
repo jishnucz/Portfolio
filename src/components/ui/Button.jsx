@@ -6,7 +6,7 @@ const base =
 const variants = {
   // Solid accent — reserved for the single most important action in a view.
   primary:
-    'bg-accent text-ink-soft font-semibold hover:bg-accent-soft shadow-[0_1px_0_0_rgba(255,255,255,0.18)_inset,0_8px_24px_-12px_rgba(229,169,60,0.7)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.22)_inset,0_10px_30px_-10px_rgba(229,169,60,0.75)]',
+    'bg-accent text-ink-soft font-semibold hover:bg-accent-soft shadow-[0_1px_0_0_rgba(255,255,255,0.18)_inset,0_8px_24px_-12px_rgba(247,168,35,0.7)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.22)_inset,0_10px_30px_-10px_rgba(247,168,35,0.75)]',
   // Bordered — the default for secondary actions.
   outline:
     'border border-hair-strong bg-panel/60 text-fg hover:border-accent/45 hover:bg-panel-2 hover:text-fg',

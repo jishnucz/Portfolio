@@ -2,26 +2,29 @@
 
 /* ------------------------------------------------------------------
    Design tokens
-   Dark-first engineering aesthetic: near-black slate, off-white text,
-   a single restrained amber accent, hairline borders.
+   "Kerala dusk": the same palette as the 3D world. Plum night instead of
+   grey slate (the world's violet shadows), cream text, marigold accent (the
+   auto-rickshaw), laterite coral and lilac sky as secondary glows.
+   Every text colour clears WCAG AA (≥5.4:1) on ink, panel and panel-2.
 ------------------------------------------------------------------- */
 @theme {
-  --color-ink: #08090d;
-  --color-ink-soft: #0b0d12;
-  --color-panel: #0e1116;
-  --color-panel-2: #13171f;
-  --color-hair: #1c212b;
-  --color-hair-strong: #2a313d;
+  --color-ink: #120e1b;
+  --color-ink-soft: #161121;
+  --color-panel: #1b1528;
+  --color-panel-2: #231c34;
+  --color-hair: #2d2541;
+  --color-hair-strong: #403559;
 
-  --color-fg: #e8ebf1;
-  --color-fg-muted: #98a1b2;
-  /* 4.99:1 on --color-panel — the small caption text this is used for has to
-     clear WCAG AA, so it cannot go darker than roughly this. */
-  --color-fg-dim: #7a8394;
+  --color-fg: #fbf3e8;
+  --color-fg-muted: #bdb2cf;
+  /* 5.4:1 on --color-panel-2 — small captions must clear WCAG AA. */
+  --color-fg-dim: #9b8fb4;
 
-  --color-accent: #e5a93c;
-  --color-accent-soft: #f2c877;
-  --color-accent-dim: #8a6522;
+  --color-accent: #f7a823;
+  --color-accent-soft: #ffc65c;
+  --color-accent-dim: #9a6414;
+  --color-coral: #ff7a57;
+  --color-lilac: #b3a6ff;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

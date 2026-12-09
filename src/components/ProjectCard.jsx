@@ -41,7 +41,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }) {
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 0px), rgba(229,169,60,0.075), transparent 62%)',
+            'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 0px), rgba(247,168,35,0.075), transparent 62%)',
         }}
         aria-hidden="true"
       />
@@ -75,6 +75,13 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }) {
             {project.description}
           </p>
 
+          {project.status && (
+            <p className="mt-3 inline-flex items-center gap-2 font-mono text-[0.6875rem] text-fg-dim">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent/80" aria-hidden="true" />
+              {project.status}
+            </p>
+          )}
+
           <div className="mt-5 flex flex-wrap gap-1.5">
             {project.technologies.map((tech) => (
               <Tag key={tech}>{tech}</Tag>
@@ -90,7 +97,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }) {
 
           <div className="mt-7 flex flex-wrap items-center gap-3 pt-1">
             <Button variant="outline" size="md" onClick={() => onOpenCaseStudy(project.id)}>
-              View Case Study
+              View Case Study<span className="sr-only">: {project.shortName}</span>
               <Icon
                 name="ArrowRight"
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -98,18 +105,13 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }) {
             </Button>
 
             {/* Links render only when they genuinely exist. */}
-            {project.repo && (
-              <Button as="a" href={project.repo} target="_blank" rel="noreferrer noopener" variant="ghost" size="md">
-                <Icon name="Github" className="h-4 w-4" />
-                Code
+            {project.links?.map((link) => (
+              <Button key={link.href} as="a" href={link.href} target="_blank" rel="noreferrer noopener" variant="ghost" size="md">
+                <Icon name={linkIcon[link.kind] ?? 'ExternalLink'} className="h-4 w-4" />
+                {link.label}
+                <span className="sr-only"> for {project.shortName} (opens in a new tab)</span>
               </Button>
-            )}
-            {project.demo && (
-              <Button as="a" href={project.demo} target="_blank" rel="noreferrer noopener" variant="ghost" size="md">
-                <Icon name="ExternalLink" className="h-4 w-4" />
-                Live demo
-              </Button>
-            )}
+            ))}
           </div>
         </div>
 
@@ -122,7 +124,10 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }) {
   );
 }
 
+export const linkIcon = { repo: 'Github', live: 'Globe', pypi: 'Package', docs: 'FileText', paper: 'ScrollText' };
+
 function CardVisual({ project }) {
+  if (project.cover) return <CoverVisual project={project} />;
   if (project.accentType === 'ai') return <MlVisual project={project} />;
   if (project.accentType === 'health') return <FlowVisual project={project} />;
   return <RolesVisual project={project} />;
@@ -130,6 +135,21 @@ function CardVisual({ project }) {
 
 const panel =
   'relative h-full overflow-hidden rounded-xl border border-hair bg-ink/50 p-5 backdrop-blur-sm';
+
+/** Real screenshot / figure from the project's own repository. */
+function CoverVisual({ project }) {
+  return (
+    <figure className="relative h-full overflow-hidden rounded-xl border border-hair bg-ink/60">
+      <img
+        src={project.cover.src}
+        alt={project.cover.alt}
+        loading="lazy"
+        decoding="async"
+        className="h-full max-h-80 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02] lg:max-h-none"
+      />
+    </figure>
+  );
+}
 
 function MlVisual({ project }) {
   return (

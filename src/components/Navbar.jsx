@@ -54,17 +54,16 @@ export default function Navbar() {
             href="#home"
             onClick={(event) => handleNavigate(event, 'home')}
             className="group flex items-center gap-2.5"
-            aria-label={`${profile.name} — back to top`}
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-hair-strong bg-panel font-mono text-sm font-semibold text-accent transition-colors duration-200 group-hover:border-accent/50">
+            <span aria-hidden="true" className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-hair-strong bg-panel font-mono text-sm font-semibold text-accent transition-colors duration-200 group-hover:border-accent/50">
               JM
               <span className="absolute -bottom-px left-1/2 h-px w-4 -translate-x-1/2 bg-accent/70" aria-hidden="true" />
             </span>
-            <span className="text-sm font-semibold tracking-tight text-fg">Jishnu M</span>
+            <span className="text-sm font-semibold tracking-tight text-fg">{profile.name}<span className="sr-only"> — back to top</span></span>
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-1 xl:flex">
             {navLinks.map((link) => {
               const isActive = activeId === link.id;
               return (
@@ -96,6 +95,14 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <a
+              href="/world/"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium text-fg-muted transition-colors hover:text-accent"
+            >
+              <Icon name="Map" className="h-4 w-4" />
+              <span className="hidden sm:inline">3D World</span>
+              <span className="sr-only sm:hidden">Explore the 3D world</span>
+            </a>
             {/* Wrapped rather than given `hidden` directly: the Button's own
                 `inline-flex` would otherwise win the display-utility conflict. */}
             <span className="hidden sm:block">
@@ -117,7 +124,7 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hair-strong bg-panel/70 text-fg transition-colors hover:border-accent/40 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hair-strong bg-panel/70 text-fg transition-colors hover:border-accent/40 xl:hidden"
             >
               <Icon name={menuOpen ? 'X' : 'Menu'} className="h-5 w-5" />
             </button>
@@ -137,7 +144,7 @@ export default function Navbar() {
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 lg:hidden"
+            className="fixed inset-0 z-40 xl:hidden"
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
@@ -182,6 +189,10 @@ export default function Navbar() {
               </ul>
 
               <div className="mt-10 space-y-3 border-t border-hair pt-8">
+                <Button as="a" href="/world/" variant="outline" size="md" className="w-full">
+                  <Icon name="Map" className="h-4 w-4" />
+                  Explore the 3D World
+                </Button>
                 <Button
                   as="a"
                   href={profile.resumePath}
@@ -196,7 +207,7 @@ export default function Navbar() {
                 </Button>
 
                 <div className="flex items-center gap-3">
-                  <SocialLink href={`mailto:${profile.email}`} icon="Mail" label="Email Jishnu M" />
+                  <SocialLink href={profile.emailHref} icon="Mail" label="Email Jishnu M" external />
                   <SocialLink href={profile.linkedin} icon="Linkedin" label="LinkedIn profile" external />
                   <SocialLink href={profile.github} icon="Github" label="GitHub profile" external />
                 </div>

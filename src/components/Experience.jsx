@@ -70,7 +70,7 @@ function TimelineItem({ role, index }) {
         <article
           className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
             role.featured
-              ? 'border-accent/25 bg-gradient-to-b from-panel-2 to-panel shadow-[0_28px_70px_-52px_rgba(229,169,60,0.65)]'
+              ? 'border-accent/25 bg-gradient-to-b from-panel-2 to-panel shadow-[0_28px_70px_-52px_rgba(247,168,35,0.65)]'
               : 'border-hair bg-panel/60 hover:border-hair-strong'
           }`}
         >
@@ -130,6 +130,13 @@ function TimelineItem({ role, index }) {
             <p className="mt-5 max-w-3xl text-[0.9375rem] leading-relaxed text-fg-muted">
               {role.summary}
             </p>
+
+            {role.scopeNote && (
+              <p className="mt-3 flex max-w-3xl gap-2 text-xs leading-relaxed text-fg-dim">
+                <Icon name="ShieldCheck" className="mt-px h-3.5 w-3.5 shrink-0 text-accent/70" />
+                {role.scopeNote}
+              </p>
+            )}
 
             {/* Stack */}
             <div className="mt-5 flex flex-wrap gap-1.5">

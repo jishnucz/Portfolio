@@ -8,7 +8,7 @@ import HeroGraph from './HeroGraph';
 const socials = [
   { id: 'github', href: profile.github, icon: 'Github', label: 'GitHub', handle: profile.githubHandle, external: true },
   { id: 'linkedin', href: profile.linkedin, icon: 'Linkedin', label: 'LinkedIn', handle: profile.linkedinHandle, external: true },
-  { id: 'email', href: `mailto:${profile.email}`, icon: 'Mail', label: 'Email', handle: profile.email },
+  { id: 'email', href: profile.emailHref, icon: 'Mail', label: 'Email', handle: profile.email, external: true },
 ];
 
 export default function Hero() {
@@ -30,10 +30,10 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="grid-backdrop absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_35%,black,transparent)]" />
         <div
-          className="absolute -top-40 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 opacity-[0.16] blur-[110px]"
+          className="absolute -top-40 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 opacity-[0.2] blur-[110px]"
           style={{
             background:
-              'radial-gradient(ellipse at center, var(--color-accent) 0%, transparent 65%)',
+              'radial-gradient(ellipse at center, var(--color-accent) 0%, var(--color-coral) 30%, var(--color-lilac) 55%, transparent 72%)',
           }}
         />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
@@ -43,87 +43,49 @@ export default function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
           {/* Copy */}
           <div className="max-w-2xl">
-            <motion.div
+            <motion.p
               {...rise(0.05)}
-              className="inline-flex items-center gap-2.5 rounded-full border border-hair bg-panel/60 px-3.5 py-1.5 backdrop-blur-sm"
+              className="font-mono text-[0.6875rem] tracking-[0.14em] text-fg-muted uppercase sm:text-xs"
             >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-accent animate-pulse-soft" />
-              </span>
-              <span className="font-mono text-[0.6875rem] tracking-[0.12em] text-fg-muted uppercase">
-                M.Tech CSE · Open to opportunities
-              </span>
-            </motion.div>
+              AI/ML Engineer <span className="text-accent">•</span> Software Developer <span className="text-accent">•</span> Technology Builder
+            </motion.p>
 
             <motion.h1
               id="home-heading"
               {...rise(0.12)}
-              className="mt-7 text-[2.5rem] leading-[1.06] font-semibold tracking-tight text-fg sm:text-6xl lg:text-[4.25rem]"
+              className="mt-6 text-[3rem] leading-[1] font-semibold tracking-tight text-fg sm:text-7xl lg:text-[5.25rem]"
             >
-              Hi, I&apos;m{' '}
-              <span className="relative whitespace-nowrap">
-                <span className="text-accent">Jishnu M.</span>
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute -bottom-1 left-0 h-px w-full origin-left bg-gradient-to-r from-accent via-accent/50 to-transparent"
-                  initial={prefersReduced ? false : { scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </span>
+              Jishnu M<span className="text-accent">.</span>
             </motion.h1>
 
-            <motion.p
-              {...rise(0.2)}
-              className="mt-5 font-mono text-sm tracking-tight text-fg-muted sm:text-base"
-            >
-              Software Engineer <span className="text-accent/70">|</span> AI &amp; Data Science Enthusiast
+            <motion.p {...rise(0.2)} className="mt-6 max-w-xl text-xl leading-snug font-medium tracking-tight text-fg sm:text-2xl">
+              Building intelligent systems. <span className="text-fg-muted">Engineering meaningful solutions.</span>
             </motion.p>
 
-            <motion.p
-              {...rise(0.27)}
-              className="mt-6 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg"
-            >
+            <motion.p {...rise(0.27)} className="mt-5 max-w-xl text-base leading-relaxed text-fg-muted">
               {profile.tagline}
             </motion.p>
 
-            {/* Primary CTAs */}
+            {/* The two ways in — both instant, neither required. */}
             <motion.div {...rise(0.34)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button
-                size="lg"
-                onClick={() => scrollToSection('projects')}
-                className="w-full sm:w-auto"
-              >
-                View My Work
-                <Icon
-                  name="ArrowRight"
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                />
+              <Button as="a" href="/world/" size="lg" className="w-full sm:w-auto">
+                <Icon name="Map" className="h-4 w-4" />
+                Explore the 3D World
               </Button>
 
-              <Button
-                as="a"
+              <Button variant="outline" size="lg" onClick={() => scrollToSection('about')} className="w-full sm:w-auto">
+                View Professional Portfolio
+                <Icon name="ArrowDown" className="h-4 w-4" />
+              </Button>
+
+              <a
                 href={profile.resumePath}
                 download={profile.resumeFileName}
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto"
+                className="group inline-flex min-h-11 items-center justify-center gap-2 px-2 text-sm font-medium text-fg-muted transition-colors hover:text-accent sm:ml-1"
               >
                 <Icon name="Download" className="h-4 w-4" />
-                Download Resume
-              </Button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact')}
-                className="group inline-flex min-h-11 items-center justify-center gap-2 px-2 text-sm font-medium text-fg-muted transition-colors hover:text-accent sm:ml-1 sm:min-h-0"
-              >
-                Let&apos;s Connect
-                <Icon
-                  name="ArrowUpRight"
-                  className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </button>
+                Résumé (PDF)
+              </a>
             </motion.div>
 
             {/* Social rail */}

@@ -36,7 +36,7 @@ export default function About() {
             ))}
           </div>
 
-          <RevealGroup className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hair bg-hair">
+          <RevealGroup as="dl" className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hair bg-hair">
             {about.facts.map((fact) => (
               <RevealItem key={fact.label} className="bg-panel p-4 sm:p-5">
                 <dt className="mono-label">{fact.label}</dt>
@@ -64,7 +64,7 @@ export default function About() {
                     aria-expanded={isActive}
                     className={`group w-full overflow-hidden rounded-xl border p-5 text-left transition-all duration-300 ${
                       isActive
-                        ? 'border-accent/30 bg-panel-2/80 shadow-[0_16px_44px_-32px_rgba(229,169,60,0.55)]'
+                        ? 'border-accent/30 bg-panel-2/80 shadow-[0_16px_44px_-32px_rgba(247,168,35,0.55)]'
                         : 'border-hair bg-panel/50 hover:border-hair-strong hover:bg-panel'
                     }`}
                   >

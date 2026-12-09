@@ -30,7 +30,7 @@ export default function Footer() {
             </p>
 
             <div className="mt-5 flex items-center gap-2">
-              <FooterIconLink href={`mailto:${profile.email}`} icon="Mail" label="Email Jishnu M" />
+              <FooterIconLink href={profile.emailHref} icon="Mail" label="Email Jishnu M" external />
               <FooterIconLink href={profile.linkedin} icon="Linkedin" label="LinkedIn profile" external />
               <FooterIconLink href={profile.github} icon="Github" label="GitHub profile" external />
             </div>
