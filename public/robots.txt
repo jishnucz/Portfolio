@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jishnu-portfolio-jishnuczs-projects.vercel.app/sitemap.xml
+Sitemap: https://jishnu-portfolio-iota.vercel.app/sitemap.xml

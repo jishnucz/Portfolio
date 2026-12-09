@@ -105,7 +105,7 @@ The 3D world **is** bruno-simon.com's game (folio-2025), so on physics, art and 
 ## Limitations & next steps
 
 1. **Make the world his own over time:** the world is recognisably Bruno's. New areas or models of Jishnu's own (for example a CropCast field or a TrueGlyph type case) would make it more personal.
-2. **Vercel:** `site.url` is now `jishnu-portfolio-jishnuczs-projects.vercel.app`. Deployment Protection must be switched off in the Vercel project settings, or visitors get a Vercel login page. A custom domain would be better still.
+2. **Vercel:** `site.url` is now `jishnu-portfolio-iota.vercel.app`. Deployment Protection must be switched off in the Vercel project settings, or visitors get a Vercel login page. A custom domain would be better still.
 3. **Weight:** a first visit downloads about 7 MB (was 10.4 MB) since the models are Draco-compressed at build time (`game/scripts/compress-models.mjs`, 4.8 → 1.2 MB). Textures are still PNG: KTX2 would need the KTX tools, which aren't installed here.
 4. **Real-device testing:** profile on a mid-range Android phone and an iPhone.
 5. **Screen readers:** walk through with NVDA and VoiceOver.

@@ -13,7 +13,7 @@
  */
 
 export const site = {
-  url: 'https://jishnu-portfolio-jishnuczs-projects.vercel.app',
+  url: 'https://jishnu-portfolio-iota.vercel.app',
 };
 
 export const profile = {

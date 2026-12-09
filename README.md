@@ -89,7 +89,7 @@ Until then the function answers 503 and the game shows "Server currently offline
 
 **Environment variables:** only the two Upstash ones above, set by the integration. Never put them in the frontend.
 
-**Site URL:** `site.url` is `https://jishnu-portfolio-jishnuczs-projects.vercel.app`, the project's stable Vercel address. (`jishnu-portfolio.vercel.app` belongs to someone else.)
+**Site URL:** `site.url` is `https://jishnu-portfolio-iota.vercel.app`, the project's stable Vercel address. (`jishnu-portfolio.vercel.app` belongs to someone else.)
 
 **Visitors see a Vercel login page?** The project has Deployment Protection on. In Vercel → the project → Settings → Deployment Protection, turn **Vercel Authentication** off (or limit it to preview deployments). The site needs no login.
 

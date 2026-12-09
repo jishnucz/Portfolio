@@ -17,7 +17,7 @@ const text = `
 ╔═ Jishnu ═══════════════╗
 ║ GitHub    ⇒ https://github.com/jishnucz
 ║ LinkedIn  ⇒ https://www.linkedin.com/in/jishnu-m-b679082b0
-║ Portfolio ⇒ https://jishnu-portfolio-jishnuczs-projects.vercel.app
+║ Portfolio ⇒ https://jishnu-portfolio-iota.vercel.app
 ╚═══════════════════════╝
 `
 let finalText = ''
