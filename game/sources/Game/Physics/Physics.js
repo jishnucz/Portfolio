@@ -238,10 +238,19 @@ export class Physics
         return physical
     }
 
+    // Portfolio port: equal substeps of at most 1/50 s. The vehicle controller runs inside each substep with the
+    // same dt as the world; before, the controller used ≤ 1/60 while the world used the frame delta (up to 1/30),
+    // so on uneven frame rates parked cars bounced and the ride height (wheel vs ground) changed with fps.
+    getSubsteps()
+    {
+        return Math.max(1, Math.ceil(this.game.ticker.deltaScaled * 50 - 1e-6))
+    }
+
     update()
     {
-        this.world.timestep = this.game.ticker.deltaScaled
-    
+        const substeps = this.getSubsteps()
+        this.world.timestep = this.game.ticker.deltaScaled / substeps
+
         for(const physical of this.physicals)
         {
             const waterDepth = Math.max(- physical.body.translation(this.tempPosition).y, this.game.water.surfaceElevation)
@@ -260,7 +269,11 @@ export class Physics
         }
         
         // this.world.step()
-        this.world.step(this.eventQueue)
+        for(let i = 0; i < substeps; i++)
+        {
+            this.game.physicalVehicle?.controller.updateVehicle(this.world.timestep)
+            this.world.step(this.eventQueue)
+        }
 
         // // Works but not handy
         // this.eventQueue.drainCollisionEvents((handle1, handle2, started) =>

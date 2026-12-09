@@ -459,7 +459,7 @@ export class PhysicsVehicle
         // Engine force
         const topSpeed = lerp(this.topSpeed, this.topSpeedBoost, this.game.player.boosting)
         const overflowSpeed = Math.max(0, this.speed - topSpeed)
-        let engineForce = (this.game.player.accelerating * (1 + this.game.player.boosting * this.boostMultiplier)) * this.engineForceAmplitude / (1 + overflowSpeed) * this.game.ticker.deltaScaled
+        let engineForce = (this.game.player.accelerating * (1 + this.game.player.boosting * this.boostMultiplier)) * this.engineForceAmplitude / (1 + overflowSpeed) / 60 // Rapier multiplies by the substep dt (Portfolio port: was × frame delta with a ≤ 1/60 controller dt)
 
         // Brake
         let brake = this.game.player.braking
@@ -479,7 +479,7 @@ export class PhysicsVehicle
             engineForce = 0
         }
 
-        brake *= this.brakeAmplitude * this.game.ticker.deltaScaled
+        brake *= this.brakeAmplitude * this.game.ticker.deltaScaled / this.game.physics.getSubsteps() // per-substep impulse cap
 
         // Steer
         const steer = this.game.player.steering * this.steeringAmplitude
@@ -507,9 +507,7 @@ export class PhysicsVehicle
             }
         }
 
-        // Update controller
-        const delta = this.game.quality.level === 1 ? 1/60 : Math.min(1/60, this.game.ticker.deltaAverage)
-        this.controller.updateVehicle(delta)
+        // Controller update: per physics substep, in Physics.update (Portfolio port)
     }
 
     updatePostPhysics()

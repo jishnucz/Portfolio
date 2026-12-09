@@ -22,8 +22,7 @@ const WHEELBASE = 1.8
 const WIDTH_FACTOR = 1.45
 const HEIGHT_FACTOR = 1.25
 const WHEEL_SCALE = 1 // true size: the arches are tight, a bigger tyre pokes through the wings
-// Chassis-local wheel centre at rest: suspension 0.688 below the GTO's wheel mount (offset.y 0.137 in KonamiCode.js).
-// The GTO rides lower than the jeep so its body bottom stays level with the chassis collider (it sank into the road on landings).
+// Chassis-local wheel centre at rest: suspension 0.788 below the GTO's wheel mount (offset.y 0.237 in KonamiCode.js).
 const WHEEL_CENTER_Y = -0.551
 const DROP = /Internal|disk|Caliper|phong16|plate|Badges|mirror|REF/ // hidden or sub-pixel parts
 

@@ -8,8 +8,10 @@ import { Events } from './Events.js'
 // (braking, landing), so tyres stay inside tight wheel arches. Cars without an entry use the jeep's wheels.
 export const vehicles = [ 'default', 'oldSchool', 'gto' ]
 const wheelSettings = {
-    // rides 0.34 lower than the jeep (offset.y), so the low body doesn't hang below the shared chassis collider
-    gto: { radius: 0.199, offset: { x: 0.9, y: 0.137, z: 0.676 }, visualTop: -0.501 },
+    // offset.y: the wheel rests (suspension 0.788) at the model's axle, y -0.551 (convert-gto.mjs WHEEL_CENTER_Y).
+    // visualTop: the drawn tyre may rise 0.18 into the arch (0.22 painted clearance) before it's held; a lower cap
+    // drew it below the physics wheel, so it sank into the road.
+    gto: { radius: 0.199, offset: { x: 0.9, y: 0.237, z: 0.676 }, visualTop: -0.37 },
 }
 
 export class KonamiCode
